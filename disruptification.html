@@ -1,389 +1,235 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Disruptification - Scott Blaszak</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.6;
-            color: #e0e0e0;
-            background: #0a0a0a;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            color: #888;
-            text-decoration: none;
-            margin-bottom: 3rem;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: color 0.3s ease;
-        }
-
-        .back-link::before {
-            content: '←';
-            margin-right: 0.5rem;
-        }
-
-        .back-link:hover {
-            color: #00ff88;
-        }
-
-        .book-header {
-            padding: 4rem 0;
-            border-bottom: 1px solid #1a1a1a;
-            text-align: center;
-        }
-
-        .book-cover {
-            max-width: 300px;
-            width: 100%;
-            height: auto;
-            margin: 0 auto;
-            display: block;
-            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.3);
-            border: 2px solid #00ff88;
-        }
-
-        .pitch-section {
-            padding: 4rem 0;
-            border-bottom: 1px solid #1a1a1a;
-        }
-
-        .section-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
-            color: #00ff88;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 2rem;
-        }
-
-        .pitch-text {
-            font-size: 1.5rem;
-            line-height: 1.8;
-            color: #e0e0e0;
-            font-weight: 300;
-        }
-
-        .description-section {
-            padding: 4rem 0;
-            border-bottom: 1px solid #1a1a1a;
-        }
-
-        .description-text {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: #b0b0b0;
-        }
-
-        .description-text p {
-            margin-bottom: 1.5rem;
-        }
-
-        .comparable {
-            font-style: italic;
-            color: #b0b0b0;
-            margin-top: 2rem;
-        }
-
-        .video-section {
-            padding: 4rem 0;
-            border-bottom: 1px solid #1a1a1a;
-        }
-
-        .video-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.25rem;
-            max-width: 560px;
-            margin: 0 auto;
-        }
-
-        .video-row video {
-            width: 100%;
-            aspect-ratio: 9 / 16;
-            object-fit: cover;
-            border: 1px solid #00ff88;
-            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
-            background: #000;
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .video-row video:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.35);
-        }
-
-        .video-note {
-            margin-top: 1.5rem;
-            text-align: center;
-            font-size: 0.9rem;
-            color: #888;
-            letter-spacing: 0.5px;
-        }
-
-        .video-note a {
-            color: #00ff88;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .video-note a:hover {
-            color: #00d4ff;
-        }
-
-        .newsletter-section {
-            padding: 4rem 0;
-        }
-
-        .newsletter-cta {
-            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
-            border: 1px solid #00ff88;
-            padding: 4rem 3rem;
-            position: relative;
-            overflow: hidden;
-            text-align: center;
-        }
-
-        .newsletter-cta::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 200%;
-            height: 200%;
-            background: repeating-linear-gradient(
-                45deg,
-                transparent,
-                transparent 10px,
-                rgba(0, 255, 136, 0.03) 10px,
-                rgba(0, 255, 136, 0.03) 20px
-            );
-            animation: slide 20s linear infinite;
-        }
-
-        @keyframes slide {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-
-        .newsletter-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .newsletter-cta h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: #ffffff;
-        }
-
-        .newsletter-cta p {
-            font-size: 1.1rem;
-            margin-bottom: 2.5rem;
-            color: #b0b0b0;
-        }
-
-        .newsletter-form {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .newsletter-form input {
-            width: 100%;
-            padding: 1.2rem;
-            margin-bottom: 1rem;
-            background: #0a0a0a;
-            border: 1px solid #333;
-            color: #e0e0e0;
-            font-size: 1rem;
-            font-family: 'Space Grotesk', sans-serif;
-            transition: border-color 0.3s ease;
-        }
-
-        .newsletter-form input:focus {
-            outline: none;
-            border-color: #00ff88;
-        }
-
-        .newsletter-form button {
-            width: 100%;
-            padding: 1.2rem 2.5rem;
-            background: transparent;
-            color: #00ff88;
-            border: 2px solid #00ff88;
-            font-size: 1rem;
-            font-family: 'Space Grotesk', sans-serif;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .newsletter-form button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: #00ff88;
-            transition: left 0.3s ease;
-            z-index: -1;
-        }
-
-        .newsletter-form button:hover {
-            color: #0a0a0a;
-        }
-
-        .newsletter-form button:hover::before {
-            left: 0;
-        }
-
-        .privacy-note {
-            font-size: 0.85rem;
-            color: #666;
-            margin-top: 1.5rem;
-            letter-spacing: 0.5px;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: repeating-linear-gradient(
-                0deg,
-                rgba(0, 255, 136, 0.03) 0px,
-                rgba(0, 255, 136, 0) 2px,
-                rgba(0, 255, 136, 0) 4px
-            );
-            pointer-events: none;
-            z-index: 9999;
-        }
-
-        @media (max-width: 768px) {
-            .book-cover {
-                max-width: 250px;
-            }
-
-            .pitch-text {
-                font-size: 1.2rem;
-            }
-
-            .video-row {
-                gap: 0.75rem;
-            }
-
-            .video-note {
-                text-align: center;
-            }
-
-            .newsletter-cta {
-                padding: 3rem 1.5rem;
-            }
-
-            .newsletter-cta h2 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DISRUPTIFICATION · a weird little novel by Scott Blaszak</title>
+<meta name="claude:search" content="A one-page book website for the comic novel DISRUPTIFICATION. Visitors read the pitch, see a trope poster around the cover, meet the main character, read character quotes and sign up for six free chapters. Dark rusty texture with yellow, cyan and pink comic lettering, like a book landing page or author site.">
+<meta name="description" content="DISRUPTIFICATION is a darkly comic novel about tech bros, found family, and what happens when your killer app lives up to its name. Read the first 6 chapters free.">
+<meta property="og:title" content="DISRUPTIFICATION · a weird little novel by Scott Blaszak">
+<meta property="og:description" content="A darkly comic novel about tech bros, found family, and what happens when your killer app lives up to its name. Read the first 6 chapters free.">
+<meta property="og:type" content="book">
+<meta property="og:image" content="https://scottblaszak.github.io/disruptification/disrupt-cover.jpg">
+<meta property="og:url" content="https://scottblaszak.github.io/disruptification.html">
+<link rel="canonical" href="https://scottblaszak.github.io/disruptification.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="disrupt-favicon.png">
+<link rel="preload" href="disrupt-luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="disrupt-styles.css">
 </head>
 <body>
-    <div class="container">
-        <a href="index.html" class="back-link">Back to Home</a>
 
-        <div class="book-header">
-            <img src="Disrupt-cover.png" alt="Disruptification Book Cover" class="book-cover">
-        </div>
+<a class="skip" href="#main">Skip to content</a>
 
-        <div class="pitch-section">
-            <div class="section-label">The Pitch</div>
-            <p class="pitch-text">The epic rise, and even epic-er fall, but then even epic-er-er rise of a tech bro destined to save the world... from his own shitty inventions.</p>
-        </div>
+<header class="nav textured">
+  <div class="wrap nav-inner">
+    <a class="nav-logo" href="#top" aria-label="DISRUPTIFICATION home">DISRUPTIFICATION</a>
+    <nav aria-label="Sections">
+      <a href="#linus">Meet Linus</a>
+      <a href="#quotes">Quotes</a>
+      <a href="#author">Author</a>
+      <a class="btn btn-pink btn-sm" href="#free">Read free</a>
+    </nav>
+  </div>
+</header>
 
-        <div class="video-section">
-            <div class="video-row">
-                <video src="video1.mp4" autoplay muted loop playsinline></video>
-                <video src="video2.mp4" autoplay muted loop playsinline></video>
-                <video src="video3.mp4" autoplay muted loop playsinline></video>
-            </div>
-            <!-- Replace YOUR_HANDLE with your TikTok username -->
-            <p class="video-note">Tap a video for sound. More on <a href="https://www.tiktok.com/@YOUR_HANDLE" target="_blank">TikTok →</a></p>
-        </div>
+<main id="main">
 
-        <div class="description-section">
-            <div class="section-label">About the Book</div>
-            <div class="description-text">
-                <p>LINUS DIBLEY was there for all of it. The first dot-com boom. The bust. The resurrection. Social media's rise. The smartphone revolution. Crypto. AI. Every tech disruption of the last forty years, and Linus J. Dibley had his fingerprints on it. Sometimes literally. Often disastrously. Now, in 2036, as his greatest creation threatens to destroy humanity, Linus has one last chance to set things right—and one hard drive containing the complete history of how the hell we got here.</p>
-
-                <p>Part satire, part cautionary tale, part love letter to the chaos of innovation, DISRUPTIFICATION is a rocket-paced romp through the tech industry's greatest hits and most catastrophic misses, as seen through the eyes of its most brilliant, most reckless, and most accidentally influential figure.</p>
-
-                <p class="comparable">Think Forrest Gump meets The Social Network by way of Walk Hard.</p>
-            </div>
-        </div>
-
-        <div class="newsletter-section">
-            <div class="newsletter-cta">
-                <div class="newsletter-content">
-                    <h2>Stay Updated</h2>
-                    <p>Sign up to receive updates on the book's availability and free sample chapters when they're ready.</p>
-
-                    <form class="newsletter-form" action="https://buttondown.email/api/emails/embed-subscribe/sblaszak" method="POST" target="_blank">
-                        <input type="email" name="email" placeholder="Email" required>
-                        <button type="submit">Get Updates</button>
-                    </form>
-
-                    <p class="privacy-note">No spam. Unsubscribe anytime. We're not evil like Linus' startups.</p>
-                </div>
-            </div>
-        </div>
+<!-- 1 · HERO / ONE-LINER -->
+<section class="hero textured" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-cover">
+      <img src="disrupt-cover.jpg" width="800" height="1280" alt="DISRUPTIFICATION book cover: yellow bubble letters over a pink starburst with a running silhouette, a novel by Scott Blaszak">
     </div>
+    <div class="hero-copy">
+      <h1 class="visually-hidden">DISRUPTIFICATION</h1>
+      <p class="hero-line"><strong>DISRUPTIFICATION</strong> is a darkly comic novel about tech bros, found family, and what happens when your killer app <span class="hl">lives up to its name.</span></p>
+      <p class="byline">A weird little novel by Scott Blaszak.</p>
+    </div>
+  </div>
+</section>
 
-    <script>
-        // Tap or click a video to turn its sound on or off.
-        // Turning one on mutes the others, so only one plays sound at a time.
-        const videos = document.querySelectorAll('.video-row video');
-        videos.forEach(video => {
-            video.addEventListener('click', () => {
-                const turningOn = video.muted;
-                videos.forEach(v => { v.muted = true; });
-                if (turningOn) {
-                    video.muted = false;
-                    video.currentTime = 0;
-                    video.play();
-                }
-            });
-        });
-    </script>
+<!-- 2 · FREE CHAPTERS -->
+<section class="free" id="free">
+  <div class="wrap free-inner">
+    <div>
+      <p class="kicker">Free trial · No credit card · No terms of service</p>
+      <h2 class="free-title">Read the first 6 chapters free.</h2>
+      <p class="free-sub">Drop your email and we'll send chapters 1–6 straight to your inbox.</p>
+    </div>
+    <!--
+      FREE CHAPTERS FORM
+      Paste your newsletter's form URL into action="" (Buttondown, Kit, Mailchimp, MailerLite all give you one)
+      and make sure the email field's name="" matches what that service expects.
+      Until you do, the button simply gives visitors the PDF in /downloads (see README.md).
+    -->
+    <form class="signup" id="signup" action="YOUR-NEWSLETTER-FORM-URL" method="post" target="_blank">
+      <label class="visually-hidden" for="email">Email address</label>
+      <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@email.com">
+      <button class="btn btn-ink" type="submit">Send me the chapters</button>
+      <p class="signup-done" id="signup-done" hidden>Done! <a href="disruptification-sample.pdf" download>Download chapters 1–6 (PDF)</a></p>
+    </form>
+  </div>
+</section>
 
-    <script data-goatcounter="https://scottblaszak.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
+<!-- 3 · TROPE AD -->
+<section class="tropes textured" aria-labelledby="tropes-title">
+  <h2 class="visually-hidden" id="tropes-title">Tropes</h2>
+
+  <!-- Desktop: the ad itself, scaled to fit -->
+  <div class="trope-frame" id="trope-frame">
+    <div class="trope-stage" id="trope-stage">
+      <p class="t-head">WHAT’S IN<br>THE BOOK?</p>
+      <img class="t-cover" src="disrupt-cover.jpg" alt="DISRUPTIFICATION book cover">
+      <p class="t L" style="top:285px">VISIONARY ASSHOLE</p>
+      <p class="t L y" style="top:386px">TRYING TO SAVE THE<br>WORLD FROM HIS<br>OWN INVENTION</p>
+      <p class="t L" style="top:541px">A FOUNDER WHO GOT<br>EQUITY BECAUSE HE<br>WAS TALL AND COULD<br>REACH THE TOP<br>SHELF</p>
+      <p class="t L y" style="top:750px">RAGS TO RICHES TO<br>ISOLATION TO NEAR<br>APOCALYPSE</p>
+      <p class="t L" style="top:904px">BOARDROOM COUP</p>
+      <p class="t L y" style="top:1005px">RECLUSIVE HACKER</p>
+      <p class="t L" style="top:1106px">FAKE IT ’TIL YOU<br>MAKE IT</p>
+      <p class="t R" style="top:285px">SECRETLY INSECURE</p>
+      <p class="t R y" style="top:379px">KEYNOTE SPEECHES<br>THAT END IN<br>VULGARITY</p>
+      <p class="t R" style="top:527px">INSPIRED BY THE<br>BEST MOVIE OF ALL<br>TIME, <span class="c">WALK HARD</span></p>
+      <p class="t R y" style="top:675px">PIECE OF SHIT<br>MENTOR</p>
+      <p class="t R" style="top:797px">BUSINESS BIOPIC</p>
+      <p class="t R y" style="top:891px">OFF-AND-ON<br>ROMANCE</p>
+      <p class="t R" style="top:1012px">DARK WEB CRIMES</p>
+      <p class="t R y" style="top:1106px">FAMILY SECRETS AND<br>GENERATIONAL LIES</p>
+      <svg class="t-arrows" aria-hidden="true" width="1080" height="1230" viewBox="0 0 1080 1230"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"><path d="M 287 298 Q 340 367 417 409" marker-end="url(#ah)"/><path d="M 287 426 Q 327 450 371 437" marker-end="url(#ah)"/><path d="M 287 608 Q 329 626 371 608" marker-end="url(#ah)"/><path d="M 287 790 Q 329 808 371 790" marker-end="url(#ah)"/><path d="M 287 918 Q 335 919 371 887" marker-end="url(#ah)"/><path d="M 287 1019 Q 363 986 417 925" marker-end="url(#ah)"/><path d="M 287 1133 Q 367 1039 417 925" marker-end="url(#ah)"/><path d="M 793 298 Q 746 367 675 409" marker-end="url(#ah)"/><path d="M 793 420 Q 761 446 721 437" marker-end="url(#ah)"/><path d="M 793 568 Q 757 586 721 568" marker-end="url(#ah)"/><path d="M 793 702 Q 757 720 721 702" marker-end="url(#ah)"/><path d="M 793 810 Q 757 828 721 810" marker-end="url(#ah)"/><path d="M 793 918 Q 750 919 721 887" marker-end="url(#ah)"/><path d="M 793 1025 Q 722 989 675 925" marker-end="url(#ah)"/><path d="M 793 1133 Q 718 1038 675 925" marker-end="url(#ah)"/></g></svg>
+    </div>
+  </div>
+
+  <!-- Phones: same ad, stacked so the type stays readable -->
+  <div class="trope-mobile wrap">
+    <p class="t-head">WHAT’S IN THE BOOK?</p>
+    <img class="t-cover-m" src="disrupt-cover.jpg" alt="DISRUPTIFICATION book cover">
+    <ul class="trope-list">
+      <li>Visionary asshole</li>
+      <li class="y">Secretly insecure</li>
+      <li>Trying to save the world from his own invention</li>
+      <li class="y">Keynote speeches that end in vulgarity</li>
+      <li>A founder who got equity because he was tall and could reach the top shelf</li>
+      <li class="y">Inspired by the best movie of all time, <span class="c">Walk Hard</span></li>
+      <li>Rags to riches to isolation to near apocalypse</li>
+      <li class="y">Piece of shit mentor</li>
+      <li>Boardroom coup</li>
+      <li class="y">Business biopic</li>
+      <li>Reclusive hacker</li>
+      <li class="y">Off-and-on romance</li>
+      <li>Fake it ’til you make it</li>
+      <li class="y">Dark web crimes</li>
+      <li>Family secrets and generational lies</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 · INTRODUCING LINUS DIBLEY -->
+<section class="linus" id="linus">
+  <div class="wrap linus-inner">
+    <div class="linus-copy">
+      <h2 class="linus-title">Introducing<br>Linus Dibley.</h2>
+      <p class="linus-line">He’s a whiz kid from Indiana, the finest mind of the tech revolution, and the future king of Silicon Valley, and all he really wants is for someone <em>to love him.</em></p>
+    </div>
+    <figure class="linus-photo">
+      <img src="disrupt-linus.jpg" width="1280" height="1492" loading="lazy" alt="Black-and-white portrait of Linus Dibley in a black turtleneck, hand on his chin, glaring at the camera">
+    </figure>
+  </div>
+</section>
+
+<!-- 5 · QUOTES -->
+<section class="quotes textured" id="quotes" aria-labelledby="quotes-title">
+  <div class="wrap">
+    <h2 class="section-title" id="quotes-title">Selected Quotes</h2>
+    <div class="quote-grid">
+      <figure class="quote q1">
+        <blockquote>“I only invest in unicorns. Your company’s more of an aardvark.”</blockquote>
+        <figcaption><strong>Graham Bradconnorbrad</strong>Silicon Valley venture capitalist</figcaption>
+      </figure>
+      <figure class="quote q2">
+        <blockquote>“If you think you’re too good to work with office tools made from porta-potties, then maybe this company is not for you.”</blockquote>
+        <figcaption><strong>Linus Dibley</strong>Visionary founder of Utopia</figcaption>
+      </figure>
+      <figure class="quote q3">
+        <blockquote>“We fired half the teachers because the parents were convinced they were the spawn of Satan, but it turns out it was one of them, what do you call it, unfounded moral panics based on false memories.”</blockquote>
+        <figcaption><strong>Principal Stigler</strong></figcaption>
+      </figure>
+      <figure class="quote q1">
+        <blockquote>“I think people might hate my guts a little less if people knew the true story of Linus Dibley.”</blockquote>
+        <figcaption><strong>Linus Dibley</strong></figcaption>
+      </figure>
+      <figure class="quote q2">
+        <blockquote>“I’m worried about you, Linus. You and me, we’re great men. But other people, people less awesome than us, they try to thwart us. Do you feel thwarted?”</blockquote>
+        <figcaption><strong>Graham Bradconnorbrad</strong>Silicon Valley venture capitalist</figcaption>
+      </figure>
+      <figure class="quote q3">
+        <blockquote>“If he releases it to the public, it’ll enslave humanity.”</blockquote>
+        <figcaption><strong>FBI Agent Louderfish</strong></figcaption>
+      </figure>
+      <figure class="quote q1">
+        <blockquote>“You can’t prove I’m Captain Kid Bonny Red Legs.”</blockquote>
+        <figcaption><strong>Linus Dibley</strong>Suspected mastermind behind the dark web site Satan’s Swap</figcaption>
+      </figure>
+      <figure class="quote exchange q2">
+        <div class="lines">
+          <p>“You’ve been sister-mothered.”</p>
+          <p>“Sister-mothered?”</p>
+          <p>“Your mother was too young to be socially acceptable, so the family had the grandma pretend to be the mother, and the mother pretended to be the sister.”</p>
+          <p>“Wait. That’s a thing?”</p>
+          <p>“Oh yeah. It’s pretty common. Eric Clapton. Bobby Darin. Jack Nicholson. Ted Bundy.”</p>
+          <p>“The serial killer?”</p>
+          <p>“I should’ve stopped at Nicholson.”</p>
+        </div>
+      </figure>
+      <figure class="quote q3">
+        <blockquote>“The irony here is the very tech platforms Dibley created rendered at least one jury member so stupid they accepted his defense.”</blockquote>
+        <figcaption><strong>News anchor</strong></figcaption>
+      </figure>
+      <figure class="quote exchange q1">
+        <div class="lines">
+          <p>“What is this shit?”</p>
+          <p>“These products are weird.”</p>
+          <p>“Seems like maybe you’re working through some personal stuff!”</p>
+          <p>“Also, since we’re giving notes, why don’t you put any buttons on your devices?”</p>
+          <p>“Pretty unprofessional. But kind of feels like a call for help!”</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · ABOUT THE AUTHOR -->
+<section class="author" id="author">
+  <div class="wrap author-inner">
+    <!-- To add a photo: upload it as disrupt-author.jpg and swap this div for <img class="author-photo" src="disrupt-author.jpg" alt="Scott Blaszak"> -->
+    <div class="author-photo placeholder" aria-hidden="true">SB</div>
+    <div>
+      <p class="kicker kicker-dark">About the author</p>
+      <h2 class="author-name">Scott Blaszak</h2>
+      <p class="author-bio">Scott Blaszak writes weird little novels. DISRUPTIFICATION is his first.</p>
+    </div>
+  </div>
+</section>
+
+<section class="closer textured">
+  <div class="wrap closer-inner">
+    <img src="disrupt-cover.jpg" width="800" height="1280" loading="lazy" alt="DISRUPTIFICATION book cover">
+    <div>
+      <p class="closer-line">Your free trial of DISRUPTIFICATION is ready.</p>
+      <a class="btn btn-yellow btn-lg" href="#free">Read the first 6 chapters free</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> <a href="./">Scott Blaszak</a></span>
+  </div>
+</footer>
+
+<script src="disrupt-script.js"></script>
+<script data-goatcounter="https://scottblaszak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

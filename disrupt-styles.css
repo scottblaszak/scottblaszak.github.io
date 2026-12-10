@@ -1,0 +1,162 @@
+/* DISRUPTIFICATION · book site
+   Colors pulled from the cover. Fonts are self-hosted in assets/fonts (all SIL Open Font License). */
+@font-face{font-family:'Luckiest Guy';src:url(disrupt-luckiest-guy-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lilita One';src:url(disrupt-lilita-one-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo Black';src:url(disrupt-archivo-black-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url(disrupt-inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url(disrupt-inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url(disrupt-inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url(disrupt-inter-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url(disrupt-inter-latin-800-normal.woff2) format('woff2');font-weight:800;font-style:normal;font-display:swap}
+:root{
+  --ink:#0E0E0E;
+  --yellow:#EBE82A;
+  --cyan:#25D8EE;
+  --pink:#DE3A9A;
+  --white:#FFFFFF;
+  --grey:#BDBDBD;
+  --comic:'Luckiest Guy', 'Lilita One', system-ui, sans-serif;
+  --round:'Lilita One', system-ui, sans-serif;
+  --block:'Archivo Black', system-ui, sans-serif;
+  --body:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ink);color:var(--white);font-family:var(--body);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--yellow);color:var(--ink);padding:8px 14px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* The rusty background from the trope ad, at the softened strength (rust 40%, dust 20%) */
+.textured{position:relative;background-color:var(--ink);isolation:isolate}
+.textured::before,.textured::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-size:cover;background-position:center}
+.textured::before{background-image:url(disrupt-texture-rust.jpg);opacity:.4}
+.textured::after{background-image:url(disrupt-texture-dust.png);opacity:.2}
+
+/* Buttons */
+.btn{display:inline-block;font-family:var(--comic);letter-spacing:1px;text-decoration:none;border:0;border-radius:999px;cursor:pointer;line-height:1;padding:.85em 1.6em .7em;transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn-lg{font-size:24px;box-shadow:6px 6px 0 var(--pink)}
+.btn-lg:hover{box-shadow:8px 8px 0 var(--pink)}
+.btn-sm{font-size:16px;padding:.7em 1.2em .55em}
+.btn-yellow{background:var(--yellow);color:var(--ink)}
+.btn-pink{background:var(--pink);color:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--yellow);font-size:20px;box-shadow:5px 5px 0 var(--pink)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;border-bottom:2px solid #222}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.nav-logo{font-family:var(--comic);font-size:26px;color:var(--yellow);text-decoration:none;text-shadow:2px 2px 0 var(--pink);letter-spacing:1px}
+.nav nav{display:flex;align-items:center;gap:22px;font-weight:700;font-size:15px}
+.nav nav a:not(.btn){text-decoration:none;color:var(--white)}
+.nav nav a:not(.btn):hover{color:var(--yellow)}
+@media (max-width:720px){.nav nav a:not(.btn){display:none}.nav-logo{font-size:20px;text-shadow:2px 2px 0 var(--pink)}}
+
+/* Hero */
+.hero{overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center;padding-top:72px;padding-bottom:96px}
+.hero-cover img{width:100%;max-width:400px;margin:0 auto;border:8px solid var(--white);box-shadow:18px 18px 0 var(--pink);transform:rotate(-3deg)}
+.hero-line{font-family:var(--block);font-size:clamp(28px,3.4vw,44px);line-height:1.15;margin:0 0 24px;letter-spacing:-.3px}
+.hero-line strong{color:var(--yellow);font-weight:400}
+.hl{background:linear-gradient(transparent 58%, var(--pink) 58%, var(--pink) 92%, transparent 92%);padding:0 .1em}
+.byline{font-family:var(--round);line-height:1.2;font-size:clamp(24px,2.6vw,32px);color:var(--cyan);margin:0 0 36px}
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;gap:44px;padding-top:44px;padding-bottom:72px;text-align:center}
+  .hero-cover img{max-width:280px}
+  .hero-copy .btn-lg{font-size:20px}
+}
+
+/* Free chapters */
+.free{background:var(--yellow);color:var(--ink)}
+.free-inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:64px}
+.kicker{font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin:0 0 10px}
+.free-title{font-family:var(--comic);font-size:clamp(40px,5vw,64px);line-height:.98;margin:0 0 14px;transform:rotate(-1.5deg);transform-origin:left}
+.free-sub{margin:0;font-size:19px;font-weight:500}
+.signup{display:flex;flex-wrap:wrap;gap:14px}
+.signup input{flex:1 1 240px;min-width:0;font:inherit;font-size:19px;padding:16px 20px;border:3px solid var(--ink);border-radius:999px;background:var(--white);color:var(--ink)}
+.signup input::placeholder{color:#777}
+.signup .btn{flex:0 0 auto}
+.signup-done{flex-basis:100%;margin:6px 0 0;font-weight:700;font-size:19px}
+@media (max-width:860px){.free-inner{grid-template-columns:1fr;gap:28px}}
+
+/* Trope ad */
+.tropes{padding:72px 0 80px;overflow:hidden}
+.trope-frame{width:min(760px, calc(100% - 56px));margin:0 auto;aspect-ratio:1080/1230;position:relative}
+.trope-stage{position:absolute;left:0;top:0;width:1080px;height:1230px;transform-origin:0 0;transform:scale(.7037)}
+.trope-stage p{margin:0}
+.t-head{position:absolute;left:0;right:0;top:60px;text-align:center;font-family:'Luckiest Guy',sans-serif;font-size:86px;line-height:.98;color:var(--yellow);text-shadow:5px 5px 0 var(--pink);transform:rotate(-2deg)}
+.t-cover{position:absolute;left:405px;top:445px;width:270px;height:432px;object-fit:cover;border:6px solid var(--white);box-shadow:14px 14px 0 var(--pink);transform:rotate(-2deg)}
+.t{position:absolute;width:235px;font-family:'Luckiest Guy',sans-serif;font-size:25px;line-height:1.08;color:var(--white)}
+.t.L{left:40px;text-align:right}
+.t.R{left:805px;text-align:left}
+.t.y{color:var(--yellow)}
+.c{color:var(--cyan)}
+.t-arrows{position:absolute;left:0;top:0;pointer-events:none}
+.trope-mobile{display:none}
+@media (max-width:720px){
+  .trope-frame{display:none}
+  .trope-mobile{display:block;text-align:center}
+  .trope-mobile .t-head{position:static;font-size:clamp(36px,10vw,48px);text-shadow:4px 4px 0 var(--pink);margin:0 0 28px}
+  .t-cover-m{width:200px;margin:0 auto 32px;border:6px solid var(--white);box-shadow:10px 10px 0 var(--pink);transform:rotate(-2deg)}
+  .trope-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-family:'Luckiest Guy',sans-serif;font-size:22px;line-height:1.1;text-transform:uppercase}
+  .trope-list li.y{color:var(--yellow)}
+  .trope-list li::before{content:"→ ";color:var(--pink)}
+}
+
+/* Linus */
+.linus{background:var(--white);color:var(--ink);overflow:hidden}
+.linus-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;padding-top:96px}
+.linus-copy{padding-bottom:96px}
+.linus-title{font-family:var(--block);font-size:clamp(48px,6.4vw,92px);line-height:.95;letter-spacing:-2px;margin:0 0 32px}
+.linus-line{font-size:clamp(22px,2.2vw,28px);line-height:1.4;font-weight:500;margin:0;color:#333}
+.linus-line em{font-style:normal;font-family:var(--comic);color:var(--ink);background:var(--yellow);padding:.12em .3em 0;letter-spacing:.5px;white-space:nowrap}
+.linus-photo{margin:0}
+.linus-photo img{width:100%;max-width:560px;margin-left:auto}
+@media (max-width:860px){
+  .linus-inner{grid-template-columns:1fr;gap:12px;padding-top:64px}
+  .linus-copy{padding-bottom:0}
+  .linus-photo img{max-width:420px;margin:0 auto}
+}
+
+/* Quotes */
+.quotes{padding:96px 0 72px}
+.section-title{font-family:var(--comic);font-size:clamp(40px,5vw,64px);line-height:1;color:var(--yellow);text-shadow:4px 4px 0 var(--pink);margin:0 0 56px;text-align:center;letter-spacing:1px}
+.quote-grid{columns:3 300px;column-gap:44px;max-width:1120px;margin:0 auto}
+.quote{margin:0 0 44px;break-inside:avoid;background:var(--white);color:var(--ink);padding:34px 30px 30px;border-radius:6px;display:block}
+.quote blockquote{margin:0;font-family:var(--block);font-size:22px;line-height:1.3}
+.quote figcaption{margin-top:20px;font-size:15px;color:#444;line-height:1.4}
+.quote figcaption strong{display:block;font-family:var(--round);font-weight:400;font-size:22px;color:var(--ink)}
+.q1{box-shadow:12px 12px 0 var(--yellow);transform:rotate(-1.5deg)}
+.q2{box-shadow:12px 12px 0 var(--cyan);transform:rotate(1deg)}
+.q3{box-shadow:12px 12px 0 var(--pink);transform:rotate(-.8deg)}
+@media (max-width:700px){.quote-grid{max-width:560px}}
+.exchange .lines p{margin:0 0 10px;font-family:var(--block);font-size:18px;line-height:1.3}
+.exchange .lines p:nth-child(even){font-family:var(--body);font-weight:600;color:#555;padding-left:18px}
+.exchange .lines p:last-child{margin-bottom:0}
+
+
+/* Author */
+.author{background:var(--cyan);color:var(--ink)}
+.author-inner{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:72px;padding-bottom:72px;max-width:980px}
+.author-photo{flex:0 0 160px;width:160px;height:160px;border-radius:50%;object-fit:cover;border:5px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.author-photo.placeholder{display:flex;align-items:center;justify-content:center;background:var(--yellow);font-family:var(--comic);font-size:56px;padding-top:10px}
+.author-inner > div:last-child{flex:1 1 360px}
+.kicker-dark{color:var(--ink)}
+.author-name{font-family:var(--round);font-weight:400;font-size:clamp(36px,4vw,48px);line-height:1;margin:0 0 12px}
+.author-bio{margin:0;font-size:21px;font-weight:500}
+
+/* Closer */
+.closer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:48px;padding-top:80px;padding-bottom:88px}
+.closer img{width:150px;border:5px solid var(--white);box-shadow:10px 10px 0 var(--pink);transform:rotate(3deg)}
+.closer-inner > div{flex:0 1 560px}
+.closer-line{font-family:var(--comic);font-size:clamp(30px,3.6vw,44px);line-height:1.05;color:var(--yellow);margin:0 0 28px}
+@media (max-width:720px){.closer-inner{text-align:center}.closer-inner .btn-lg{font-size:20px}}
+
+/* Footer */
+.footer{border-top:2px solid #222;color:var(--grey);font-size:14px}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-top:24px;padding-bottom:24px}
