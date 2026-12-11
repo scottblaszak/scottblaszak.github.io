@@ -1,401 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO Meta Tags -->
-    <title>Scott Blaszak - Screenwriter & Author of Disruptification</title>
-    <meta name="description" content="Scott Blaszak is a Philadelphia-based screenwriter and author of Disruptification, a satirical novel about tech innovation and Silicon Valley. Writer of FIVE MEN DOWN (21 Laps) and PARALLEL.">
-    <meta name="keywords" content="Scott Blaszak, Disruptification, screenwriter, author, tech satire, Silicon Valley novel, FIVE MEN DOWN, thriller writer">
-    <meta name="author" content="Scott Blaszak">
-    
-    <!-- Open Graph / Social Media Meta Tags -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Scott Blaszak - Screenwriter & Author of Disruptification">
-    <meta property="og:description" content="Screenwriter and author of Disruptification, a satirical novel about tech innovation and Silicon Valley culture.">
-    <meta property="og:url" content="https://scottblaszak.github.io/">
-    
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Scott Blaszak - Author of Disruptification">
-    <meta name="twitter:description" content="Screenwriter and author of Disruptification, a tech satire novel.">
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://scottblaszak.github.io/">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
-    <!-- Structured Data for SEO -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Scott Blaszak",
-      "jobTitle": "Screenwriter and Author",
-      "description": "Screenwriter specializing in elevated thrillers and author of Disruptification",
-      "url": "https://scottblaszak.github.io/",
-      "email": "scott@compilerfilms.com",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Compiler Films"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Philadelphia",
-        "addressRegion": "PA"
-      },
-      "alumniOf": "Screenwriter",
-      "knowsAbout": ["Screenwriting", "Thriller Writing", "Tech Satire", "Novel Writing"]
-    }
-    </script>
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.6;
-            color: #e0e0e0;
-            background: #0a0a0a;
-            overflow-x: hidden;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-        
-        header {
-            padding: 4rem 0 1rem;
-        }
-        
-        header h1 {
-            font-size: 4.5rem;
-            font-weight: 700;
-            letter-spacing: -2px;
-            margin-bottom: 0.5rem;
-            color: #ffffff;
-            text-transform: uppercase;
-            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .tagline {
-            font-size: 1.2rem;
-            color: #888;
-            font-weight: 300;
-            letter-spacing: 2px;
-        }
-        
-        nav {
-            padding: 1.5rem 0;
-            border-bottom: 1px solid #1a1a1a;
-            margin-bottom: 3rem;
-        }
-        
-        nav a {
-            color: #888;
-            text-decoration: none;
-            margin-right: 3rem;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        
-        nav a:hover {
-            color: #00ff88;
-        }
-        
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #00ff88, #00d4ff);
-            transition: width 0.3s ease;
-        }
-        
-        nav a:hover::after {
-            width: 100%;
-        }
-        
-        section {
-            padding: 2rem 0 4rem;
-            border-bottom: 1px solid #1a1a1a;
-        }
-        
-        section:last-of-type {
-            border-bottom: none;
-        }
-        
-        .section-title {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 2rem;
-            color: #ffffff;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-        }
-        
-        .about-content {
-            max-width: 900px;
-        }
-        
-        .about-content p {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: #b0b0b0;
-            margin-bottom: 1.5rem;
-        }
-        
-        .about-content a {
-            color: #00ff88;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        
-        .about-content a:hover {
-            color: #00d4ff;
-        }
-        
-        .book-cta {
-            margin-top: 3rem;
-            padding: 3rem;
-            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
-            border: 1px solid #00ff88;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 3rem;
-        }
-        
-        .book-cta::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 200%;
-            height: 200%;
-            background: repeating-linear-gradient(
-                45deg,
-                transparent,
-                transparent 10px,
-                rgba(0, 255, 136, 0.03) 10px,
-                rgba(0, 255, 136, 0.03) 20px
-            );
-            animation: slide 20s linear infinite;
-        }
-        
-        @keyframes slide {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-        
-        .book-content {
-            position: relative;
-            z-index: 1;
-            flex: 1;
-        }
-        
-        .book-cta h3 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: #ffffff;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-        }
-        
-        .book-cta p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            color: #b0b0b0;
-        }
-        
-        .cta-button {
-            display: inline-block;
-            padding: 1.2rem 2.5rem;
-            background: transparent;
-            color: #00ff88;
-            border: 2px solid #00ff88;
-            text-decoration: none;
-            font-size: 1rem;
-            font-family: 'Space Grotesk', sans-serif;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .cta-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: #00ff88;
-            transition: left 0.3s ease;
-            z-index: -1;
-        }
-        
-        .cta-button:hover {
-            color: #0a0a0a;
-        }
-        
-        .cta-button:hover::before {
-            left: 0;
-        }
-        
-        .contact-info {
-            max-width: 800px;
-        }
-        
-        .contact-item {
-            margin-bottom: 2.5rem;
-        }
-        
-        .contact-item:last-child {
-            margin-bottom: 0;
-        }
-        
-        .contact-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
-            color: #00ff88;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-        }
-        
-        .contact-details {
-            font-size: 1.5rem;
-            color: #b0b0b0;
-            line-height: 1.8;
-        }
-        
-        .contact-details a {
-            color: #00ff88;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        
-        .contact-details a:hover {
-            color: #00d4ff;
-        }
-        
-        /* Scan line effect */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: repeating-linear-gradient(
-                0deg,
-                rgba(0, 255, 136, 0.03) 0px,
-                rgba(0, 255, 136, 0) 2px,
-                rgba(0, 255, 136, 0) 4px
-            );
-            pointer-events: none;
-            z-index: 9999;
-        }
-        
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2.5rem;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            nav a {
-                display: block;
-                margin: 1rem 0;
-            }
-            
-            .about-content p {
-                font-size: 1.1rem;
-            }
-            
-            .book-cta {
-                flex-direction: column;
-                padding: 2rem 1.5rem;
-            }
-            
-            .book-cta h3 {
-                font-size: 2rem;
-            }
-            
-            .contact-details {
-                font-size: 1.2rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scott Blaszak - Screenwriter & Author of Disruptification</title>
+<meta name="claude:search" content="Home page for a screenwriter and novelist. Visitors read a one-line intro, see his books as tilted covers on a dark band, and find an email link. Restrained black, white and gray design with heavy block type, like an author website or writer portfolio.">
+<meta name="description" content="Scott Blaszak is a Philadelphia-based screenwriter and author of Disruptification, a satirical novel about tech innovation and Silicon Valley. Writer of the sci-fi thriller PARALLEL.">
+<meta name="keywords" content="Scott Blaszak, Disruptification, Offensive, screenwriter, author, tech satire, Silicon Valley novel, PARALLEL, thriller writer">
+<meta name="author" content="Scott Blaszak">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scott Blaszak - Screenwriter & Author of Disruptification">
+<meta property="og:description" content="Screenwriter and author of Disruptification, a satirical novel about tech innovation and Silicon Valley culture.">
+<meta property="og:url" content="https://scottblaszak.github.io/">
+<meta property="og:image" content="https://scottblaszak.github.io/disrupt-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scott Blaszak - Author of Disruptification">
+<meta name="twitter:description" content="Screenwriter and author of Disruptification, a tech satire novel.">
+<link rel="canonical" href="https://scottblaszak.github.io/">
+<link rel="preload" href="disrupt-archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Scott Blaszak",
+  "jobTitle": "Screenwriter and Author",
+  "description": "Screenwriter of the sci-fi thriller PARALLEL and author of Disruptification",
+  "sameAs": ["https://www.imdb.com/title/tt4922674/"],
+  "url": "https://scottblaszak.github.io/",
+  "email": "scott@compilerfilms.com",
+  "worksFor": { "@type": "Organization", "name": "Compiler Films" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Philadelphia", "addressRegion": "PA" },
+  "knowsAbout": ["Screenwriting", "Thriller Writing", "Tech Satire", "Novel Writing"]
+}
+</script>
+<style>
+/* VOICE: a working writer's front door. Quiet, confident, a little dry.
+   IDEA: a bookshelf in a gallery. The page stays black, white and gray; the only color comes from the book covers.
+   PICTURE: the covers, tilted, each casting a hard shadow in its own book's accent color.
+   COLOUR and TYPE: white, ink, three grays. Archivo Black for headings (shared with the book pages), Inter for text.
+   LAYOUT: big name, credit line and one-line intro, then the books on a dark band, then contact. */
+@font-face{font-family:'Archivo Black';src:url(disrupt-archivo-black-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(disrupt-inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(disrupt-inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(disrupt-inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(disrupt-inter-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--paper:#FFFFFF;--ink:#111111;--g1:#F1F1F1;--g2:#8A8A8A;--g3:#3A3A3A;--disrupt:#DE3A9A;--offensive:#F47B20;
+  --block:'Archivo Black',system-ui,sans-serif;--body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:100}
+.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Scott Blaszak</h1>
-            <p class="tagline">Screenwriter and Author</p>
-        </header>
-        
-        <nav>
-            <a href="disruptification.html">Disruptification</a>
-            <a href="#contact">Contact</a>
-        </nav>
-        
-        <section id="about">
-            <h2 class="section-title">About</h2>
-            <div class="about-content">
-                <p>Scott Blaszak is a screenwriter whose recent thriller FIVE MEN DOWN was in development with 21 Laps. The script went wide in 2025, generating meetings with over a dozen major production companies. His sci-fi thriller PARALLEL was released in 2020.</p>
-                
-                <p>Blaszak specializes in elevated thrillers that explore systemic corruption, moral compromise, and the human cost of ambition. His work examines American institutions—professional sports, corporate power, technology—through the lens of characters making impossible choices. Whether a desperate GM orchestrating tragedy to save his franchise or a fixer uncovering league-wide conspiracy, his protagonists navigate the gap between ideals and survival. His scripts combine the propulsive plotting of commercial thrillers with the character complexity and thematic depth of prestige drama.</p>
-                
-                <p>He's currently working on finishing up his first book, <a href="disruptification.html">DISRUPTIFICATION</a>.</p>
-                
-                <div class="book-cta">
-                    <div class="book-content">
-                        <h3>Disruptification</h3>
-                        <p>The epic rise, and even epic-er fall, but then even epic-er-er rise of a tech bro destined to save the world... from his own shitty inventions.</p>
-                        <a href="disruptification.html" class="cta-button">Read More</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <section id="contact">
-            <h2 class="section-title">Contact</h2>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <div class="contact-details">
-                        <a href="mailto:scott@compilerfilms.com">Email me</a> about just about anything.
-                    </div>
-                </div>
-            </div>
-        </section>
+<a class="skip" href="#books">Skip to content</a>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--g1)}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.mark{font-family:var(--block);font-size:18px;text-decoration:none;letter-spacing:.5px}
+.top nav{display:flex;gap:28px;font-size:15px;font-weight:600}
+.top nav a{text-decoration:none;color:var(--g3)}
+.top nav a:hover{color:var(--g2)}
+@media (max-width:640px){.top nav{gap:18px;font-size:14px}.top nav a.hide-s{display:none}}
+</style>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="mark" href="#">SCOTT BLASZAK</a>
+    <nav aria-label="Sections">
+      <a href="#books">Books</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<style>
+.intro{padding:clamp(56px,8vw,104px) 0 clamp(56px,7vw,96px)}
+.intro h1{font-family:var(--block);font-weight:400;font-size:clamp(56px,11vw,148px);line-height:.9;letter-spacing:-3px;margin:0 0 14px;text-wrap:balance}
+.role{margin:0 0 clamp(36px,5vw,56px);font-size:clamp(18px,1.8vw,22px);font-weight:600;color:var(--g3);max-width:44ch;text-wrap:balance}
+.role a{color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-color:#BDBDBD;text-decoration-thickness:1px;text-underline-offset:4px}
+.role a:hover{color:var(--g2)}
+.story{margin:0;font-size:clamp(24px,2.8vw,34px);line-height:1.3;color:var(--ink);max-width:28ch;text-wrap:balance}
+</style>
+<section class="intro">
+  <div class="wrap">
+    <h1>Scott<br>Blaszak</h1>
+    <p class="role">Screenwriter of the sci&#8209;fi thriller <a href="https://www.imdb.com/title/tt4922674/" target="_blank" rel="noopener">PARALLEL</a> and author of <a href="disruptification.html">DISRUPTIFICATION</a>.</p>
+    <p class="story">I write stories about technology, sports and families.</p>
+  </div>
+</section>
+
+<style>
+.books{position:relative;background:var(--ink);color:var(--paper);isolation:isolate;padding:clamp(64px,8vw,104px) 0}
+.books::before{content:"";position:absolute;inset:0;z-index:-1;background:url(disrupt-texture-rust.jpg) center/cover;opacity:.35;filter:grayscale(1)}
+.label{font-size:14px;font-weight:700;letter-spacing:.5px;color:var(--g2);margin:0 0 10px}
+.books h2,.sec h2{font-family:var(--block);font-weight:400;font-size:clamp(36px,4.6vw,56px);line-height:1;letter-spacing:-1px;margin:0 0 clamp(40px,5vw,64px)}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,88px)}
+.book{display:flex;flex-direction:column;gap:40px;align-items:flex-start}
+.book-cover{display:block;width:min(300px,70%)}
+.book-cover img{border:6px solid var(--paper);transform:rotate(-3deg)}
+.b-disrupt img{box-shadow:14px 14px 0 var(--disrupt)}
+.b-offensive img{box-shadow:14px 14px 0 var(--offensive);transform:rotate(2.5deg)}
+.book h3{font-family:var(--block);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.05;margin:0 0 10px}
+.status{display:inline-block;font-size:14px;font-weight:600;color:#CFCFCF;border:1px solid #555;border-radius:999px;padding:3px 12px;margin:0 0 16px}
+.book p{margin:0 0 22px;color:#CFCFCF;font-size:18px;max-width:42ch}
+.btn{display:inline-block;background:var(--paper);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;padding:13px 22px;border-radius:999px}
+.btn:hover{background:#D6D6D6}
+@media (max-width:960px){.shelf{grid-template-columns:1fr;max-width:620px}}
+@media (max-width:520px){.book{gap:32px}.book-cover{width:76%}}
+</style>
+<section class="books" id="books" aria-labelledby="books-title">
+  <div class="wrap">
+    <p class="label">Novels</p>
+    <h2 id="books-title">Books</h2>
+    <div class="shelf">
+      <article class="book">
+        <a class="book-cover b-disrupt" href="disruptification.html" aria-label="DISRUPTIFICATION book page">
+          <img src="disrupt-cover.jpg" width="800" height="1280" alt="DISRUPTIFICATION cover: yellow bubble letters over a pink starburst with a running silhouette">
+        </a>
+        <div>
+          <h3>DISRUPTIFICATION</h3>
+          <p>The epic rise, and even epic&#8209;er fall, but then even epic&#8209;er&#8209;er rise of a tech bro destined to save the world… from his own shitty inventions.</p>
+          <a class="btn" href="disruptification.html">Read the first 6 chapters free <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="book">
+        <div class="book-cover b-offensive">
+          <img src="offensive-cover.jpg" width="800" height="1200" loading="lazy" alt="OFFENSIVE cover: a white football play diagram shaped like a raised middle finger on navy, orange title">
+        </div>
+        <div>
+          <h3>OFFENSIVE</h3>
+          <span class="status">Up next</span>
+          <p>Book two. More soon.</p>
+        </div>
+      </article>
     </div>
-    <script data-goatcounter="https://scottblaszak.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+  </div>
+</section>
+
+<style>
+.contact{padding:clamp(72px,9vw,120px) 0;background:var(--g1)}
+.contact h2{font-family:var(--block);font-weight:400;font-size:clamp(20px,5.4vw,60px);line-height:1.15;letter-spacing:-.5px;margin:0}
+.contact h2 a{text-decoration:underline;text-decoration-color:#BDBDBD;text-decoration-thickness:2px;text-underline-offset:6px}
+.contact h2 a:hover{color:var(--g2)}
+</style>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Email me at <a href="mailto:scott@compilerfilms.com">scott@<wbr>compilerfilms.com</a></h2>
+  </div>
+</section>
+
+</main>
+
+<style>
+.foot{font-size:14px;color:var(--g2)}
+.foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:24px;padding-bottom:24px}
+</style>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Scott Blaszak</span>
+    <span>Philadelphia</span>
+  </div>
+</footer>
+
+<script>{ const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear(); }</script>
+<script data-goatcounter="https://scottblaszak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
